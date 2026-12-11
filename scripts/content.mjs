@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { compile } from '@mdx-js/mdx';
 import remarkGfm from 'remark-gfm';
 import YAML from 'yaml';
+import { loadTrack } from './track-content.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const mode = process.argv[2];
@@ -116,7 +117,15 @@ for (const category of categoryOrder) {
 
 outputs.set('docs/README.md', `# Assessment training: topic index\n\nStudy by topic, then use each question's **Show answer and explanation** panel to check your reasoning.\n\n` + table(['Category', 'Entries'], categoryOrder.map(c => [`[${label(c)}](${c}/README.md)`, counts[c]])) + '\n\nWorked lessons include answers or solution approaches. Use reasoning practice to explain your thinking and planning prompts to sketch a solution.\n\n[Suggested study order](../STUDY-GUIDE.md) · [Conventions](../CONVENTIONS.md)\n');
 
-outputs.set('catalog.json', JSON.stringify({ counts, statuses: statusCounts, total: entries.length, questions: entries.map(({ body, ...e }) => e) }, null, 2) + '\n');
+const track = await loadTrack(root);
+for (const [i, lesson] of track.lessons.entries()) {
+  const body = lesson.body.replace(/(\]\([^\s)]*)\.mdx(?=[)#])/g, '$1.md').replaceAll('(../../practice/', '(../../../practice/');
+  const previous = track.lessons[i - 1]; const next = track.lessons[i + 1];
+  outputs.set(lesson.readPath, `<!-- Generated from ${lesson.file}. Edit the MDX source. -->\n\n[Track overview](README.md)\n\n# ${lesson.title}\n\n${lesson.stage === 'classroom' ? 'Classroom recap' : 'Guided extension'} · ${lesson.minutes} min read\n\n${body}\n---\n\n${[previous && `[← ${previous.title}](${path.posix.basename(previous.readPath)})`, '[Track overview](README.md)', next && `[${next.title} →](${path.posix.basename(next.readPath)})`].filter(Boolean).join(' · ')}\n`);
+}
+outputs.set('docs/tracks/fullstack-spring-boot/README.md', `# ${track.title}\n\n${track.description}\n\nClassroom recaps consolidate taught material. Guided extensions develop the next topics in the roadmap; they do not imply those sessions have already been taught.\n\n` + track.modules.map(module => `## ${module.title}\n\n${module.description}\n\n` + table(['Lesson', 'Title', 'Coverage'], track.lessons.filter(l => l.module === module.id).map(l => [l.id, `[${l.title}](${path.posix.basename(l.readPath)})`, l.stage === 'classroom' ? 'Classroom recap' : 'Guided extension']))).join('\n\n') + '\n\n[Library index](../../README.md)\n');
+outputs.set('docs/README.md', outputs.get('docs/README.md') + '\n## Project learning tracks\n\n[Fullstack with Spring Boot](tracks/fullstack-spring-boot/README.md) — React, TypeScript, Tailwind, PostgreSQL and API integration.\n');
+outputs.set('catalog.json', JSON.stringify({ tracks: [{ ...track, lessons: track.lessons.map(({body, ...lesson}) => lesson) }], counts, statuses: statusCounts, total: entries.length, questions: entries.map(({ body, ...e }) => e) }, null, 2) + '\n');
 
 if (mode === 'sync') {
   await rm(path.join(root, 'docs'), { recursive: true, force: true });
@@ -139,5 +148,5 @@ for (const file of [...await files('docs'), ...(await readdir(root)).filter(f =>
   const withoutCode = body.replace(/```[\s\S]*?```/g, '');
   for (const match of withoutCode.matchAll(/!?\[[^\]]*\]\(([^\s)]+)\)/g)) await checkLink(file, match[1]);
 }
-console.log(`${mode}: ${entries.length} MDX lessons compiled; metadata, IDs, local links and reading copies passed.`);
+console.log(`${mode}: ${entries.length} questions and ${track.lessons.length} track lessons compiled; metadata, IDs, local links and reading copies passed.`);
 console.log(JSON.stringify({ categories: counts, statuses: statusCounts }, null, 2));

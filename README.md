@@ -6,6 +6,12 @@ Prepare for aptitude, technical and interview assessments with topic practice, w
 
 The website has topic navigation, search, expandable answers, C/C++/Python/Java solution tabs, mobile navigation and a stable page for every question. Use Cognitive Lab for timed or untimed practice in memory, arithmetic and visual reasoning.
 
+## Fullstack with Spring Boot
+
+**[Open the learning track](https://iam-codist.github.io/assessment-training/tracks/fullstack-spring-boot/)** · **[Read on GitHub](docs/tracks/fullstack-spring-boot/README.md)**
+
+24 topic-based lessons across TypeScript, React, Tailwind, routing, admin UI, PostgreSQL, Spring Boot and API integration. Each lesson has a concept, example, My First App mapping, practice task and expandable explanation. Classroom recaps and newly authored guided extensions are labelled separately. The final capstone describes the remaining security and delivery work.
+
 ## Browse the collection
 
 [Assessment practice sets](ASSESSMENT-PRACTICE.md) groups the three classroom sets in question order. Each exercise uses the same expandable answer format as the topic library.
@@ -39,7 +45,7 @@ Use worked solutions to check your answers. For reasoning practice, explain whic
 
 ## For maintainers
 
-Edit the `.mdx` files in [`content/`](content). These are the source of truth. [`docs/`](docs) contains generated Markdown reading copies for GitHub, with topic indexes and previous/next links. Do not edit both copies.
+Edit assessment `.mdx` files in [`content/`](content) and fullstack lessons in [`tracks/fullstack-spring-boot/`](tracks/fullstack-spring-boot). These are the source of truth. [`docs/`](docs) contains generated Markdown reading copies for GitHub, with topic indexes and previous/next links. Do not edit both copies.
 
 ```sh
 npm ci

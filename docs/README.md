@@ -19,3 +19,7 @@ Study by topic, then use each question's **Show answer and explanation** panel t
 Worked lessons include answers or solution approaches. Use reasoning practice to explain your thinking and planning prompts to sketch a solution.
 
 [Suggested study order](../STUDY-GUIDE.md) · [Conventions](../CONVENTIONS.md)
+
+## Project learning tracks
+
+[Fullstack with Spring Boot](tracks/fullstack-spring-boot/README.md) — React, TypeScript, Tailwind, PostgreSQL and API integration.

@@ -1,0 +1,13 @@
+{
+  "id": "fullstack-spring-boot",
+  "title": "Fullstack with Spring Boot",
+  "description": "Build My First App from a typed React website into a PostgreSQL-backed Spring Boot application. Learn a concept, try an example, then apply it to the same project.",
+  "modules": [
+    { "id": "typescript", "title": "TypeScript foundations", "description": "Types, collections, contracts and reusable functions." },
+    { "id": "react-styling", "title": "React & styling", "description": "Typed components, Tailwind layouts and responsive interfaces." },
+    { "id": "routing-admin", "title": "Routing & the admin interface", "description": "Shared layouts, state, service pages and reusable admin components." },
+    { "id": "postgresql", "title": "PostgreSQL & SQL", "description": "Model website content, enforce rules and query related records." },
+    { "id": "spring-boot", "title": "Spring Boot & APIs", "description": "Build a REST endpoint and connect Java to PostgreSQL." },
+    { "id": "integration", "title": "Integration & delivery", "description": "Connect React, manage shared state and plan secure delivery." }
+  ]
+}

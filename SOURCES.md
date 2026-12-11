@@ -12,3 +12,7 @@ This collection brings together original assessment practice, worked coding exam
 ## Assessment pattern research
 
 The [assessment guide](ASSESSMENT-GUIDE.md) records the review date, links official recruiting guidance and identifies firsthand campus reports. Practice question counts and difficulty labels are defined for this library. New extensions are original exercises. Company assessment instructions determine the rules for your drive.
+
+## Fullstack with Spring Boot
+
+The topic-based track adapts the instructor's TypeScript, React styling, My First App and PostgreSQL classroom material. Examples were aligned with the current My First App frontend on 11 December 2026. Earlier unrelated student-management examples were replaced with this service-website model. New SQL reporting, Spring Boot, API, Redux and delivery continuations are labelled Guided extension. Private conversation exports and personal paths are not published. Official references appear in each lesson.

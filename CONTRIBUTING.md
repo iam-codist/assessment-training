@@ -62,3 +62,11 @@ Mark newly authored additions as new practice rather than recovered chat materia
 ## Difficulty and focused additions
 
 Give every complete lesson a difficulty of `easy`, `medium` or `hard` in its MDX metadata. Use Easy for one direct concept, Medium for combined familiar steps, and Hard for subtle constraints or advanced reasoning. Review the actual prompt and prerequisites. Add a new question when it teaches a distinct skill; prefer a small variation or clarification when the same lesson already exists. Keep question IDs stable, solutions collapsed and examples executable. Update the assessment guide when new evidence changes the recommended preparation path, recording the date and source.
+
+## Fullstack track lessons
+
+Edit `tracks/fullstack-spring-boot/*.mdx`; the source metadata and `track.json` determine the learning order and modules. Keep each `FSxx` ID stable: the student URL uses that ID. Use a unique slug, contiguous `order`, reading `minutes`, `updated` date and a short `summary`. The required sections are Learn, Example, In My First App, Practice and Check your understanding. Keep answers inside details/summary.
+
+Use `stage: classroom` for a faithful recap of taught material and `stage: extension` for newly authored follow-on lessons. Do not label a planned topic as a completed classroom session. The capstone remains a checklist until its implementation walkthrough exists. Keep project examples aligned with the service schema and seed in `practice/fullstack/`.
+
+Run the same build and checks above. Sync generates `docs/tracks/` and the track metadata in `catalog.json`; the existing GitHub Actions workflow publishes them automatically. No additional publishing step is needed. When changing navigation, verify mobile and desktop. Track progress is local to the learner's browser.

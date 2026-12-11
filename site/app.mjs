@@ -1,3 +1,4 @@
+import './track-progress.mjs';
 import { searchQuestions } from './search.mjs';
 import './navigation.mjs';
 
@@ -48,7 +49,7 @@ if (searchForm) {
   status.value = params.get('status') ?? '';
   difficulty.value = params.get('difficulty') ?? '';
   let questions = []; let limit = 30; let timer;
-  const statusLabel = { ready: 'Worked solution', planned: 'Guided practice', 'needs-review': 'Reasoning practice', outline: 'Planning prompt' };
+  const statusLabel = { classroom: 'Classroom recap', extension: 'Guided extension', ready: 'Worked solution', planned: 'Guided practice', 'needs-review': 'Reasoning practice', outline: 'Planning prompt' };
   function render(updateURL = true) {
     const matches = searchQuestions(questions, { query: query.value, category: category.value, status: status.value, difficulty: difficulty.value });
     if (updateURL) {
@@ -59,11 +60,11 @@ if (searchForm) {
       if (difficulty.value) next.set('difficulty', difficulty.value);
       history.replaceState(null, '', location.pathname + (next.size ? '?' + next.toString() : ''));
     }
-    summary.textContent = `${matches.length} ${matches.length === 1 ? 'question' : 'questions'} found${query.value.trim() ? ` for “${query.value.trim()}”` : ''}`;
+    summary.textContent = `${matches.length} ${matches.length === 1 ? 'result' : 'results'} found${query.value.trim() ? ` for “${query.value.trim()}”` : ''}`;
     results.replaceChildren();
     if (!matches.length) {
       const empty = document.createElement('div'); empty.className = 'empty-state';
-      const title = document.createElement('h2'); title.textContent = 'No questions found';
+      const title = document.createElement('h2'); title.textContent = 'No results found';
       const note = document.createElement('p'); note.textContent = 'Try a shorter keyword, a question ID such as LC53, or clear your filters.';
       empty.append(title, note); results.append(empty);
     }
@@ -83,7 +84,7 @@ if (searchForm) {
       results.append(article);
     }
     more.hidden = matches.length <= limit;
-    more.textContent = `Show more questions (${Math.max(0, matches.length - limit)} remaining)`;
+    more.textContent = `Show more results (${Math.max(0, matches.length - limit)} remaining)`;
   }
   try {
     const response = await fetch(searchForm.dataset.index);

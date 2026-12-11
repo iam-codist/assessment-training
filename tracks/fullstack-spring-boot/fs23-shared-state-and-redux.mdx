@@ -1,0 +1,67 @@
+---
+id: "FS23"
+slug: "shared-state-and-redux"
+title: "Shared state and Redux Toolkit"
+module: "integration"
+order: 23
+stage: "extension"
+minutes: 10
+summary: "Choose local state first, then introduce typed shared state when several screens need it."
+updated: "2026-12-11"
+source: "New guided extension of the classroom roadmap; not a claim of a completed classroom session."
+---
+
+## Learn
+
+Keep a dropdown's open state in its component. Lift state to a common parent when siblings share it. Context can distribute a value through a tree. Redux Toolkit is useful when shared transitions and debugging justify a store. Server cache and UI state have different lifecycles; RTK Query can manage API caching later.
+
+## Example
+
+Install `@reduxjs/toolkit` and `react-redux`. In `src/store.ts`:
+
+```ts
+import { configureStore, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+const filters = createSlice({
+  name: "filters",
+  initialState: { query: "" },
+  reducers: { setQuery(state, action: PayloadAction<string>) { state.query = action.payload; } }
+});
+export const { setQuery } = filters.actions;
+export const store = configureStore({ reducer: { filters: filters.reducer } });
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+```
+
+Wrap the existing app in `<Provider store={store}>` once, importing Provider from `react-redux`. Preserve its router wrapper. In `src/hooks.ts`:
+
+```ts
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState, AppDispatch } from "./store";
+export const useAppDispatch = useDispatch.withTypes<AppDispatch>();
+export const useAppSelector = useSelector.withTypes<RootState>();
+```
+
+In a component, read `useAppSelector(state => state.filters.query)`, call `useAppDispatch()`, and update with `dispatch(setQuery(event.target.value))` from an input's onChange.
+
+## In My First App
+
+A query shared between a service search input and a listing can live in a common parent or store. A transient dropdown does not need global state. Keep React components such as Lucide icons out of Redux state; store serializable icon names and adapt them at render time.
+
+Toolkit's reducers use Immer, so the mutation-looking assignment above produces an immutable update. The same syntax is not permission to mutate ordinary React state.
+
+## Practice
+
+Render two components that read the same query, with one dispatching an update. Confirm both show the new value. Explain whether a page reload should preserve that value.
+
+## Check your understanding
+
+<details>
+<summary>Show answer and explanation</summary>
+
+Both subscribers update from the same store. The store alone does not persist across reloads. URL search parameters can be a better choice for a shareable search/filter state. Do not add persistence or Redux merely to toggle a single menu.
+
+</details>
+
+## Further reading
+
+[Redux Toolkit quick start](https://redux-toolkit.js.org/tutorials/quick-start)

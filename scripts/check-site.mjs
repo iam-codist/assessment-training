@@ -7,7 +7,8 @@ const dist = path.join(root, 'dist');
 const { basePath, brand, policies } = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
 const catalog = JSON.parse(await readFile(path.join(root, 'catalog.json'), 'utf8'));
 const index = JSON.parse(await readFile(path.join(dist, 'search-index.json'), 'utf8'));
-assert.equal(index.length, catalog.questions.length, 'Search index must include every question');
+const track = catalog.tracks[0];
+assert.equal(index.length, catalog.questions.length + track.lessons.length, 'Search index must include every question and track lesson');
 assert.equal(new Set(index.map(q => q.id)).size, index.length);
 async function allFiles(dir) {
   const files = [];
@@ -84,6 +85,20 @@ for (const q of catalog.questions) {
     }
   }
 }
+const trackPath = `tracks/${track.id}/`;
+const overview = await readFile(path.join(dist, trackPath, 'index.html'), 'utf8');
+assert.ok(homeContent.includes(`href="${basePath}${trackPath}"`));
+for (const [i, lesson] of track.lessons.entries()) {
+  const route = `${trackPath}lessons/${lesson.id.toLowerCase()}/`;
+  const html = await readFile(path.join(dist, route, 'index.html'), 'utf8');
+  assert.ok(overview.includes(`href="${basePath}${route}"`), `${lesson.id}: overview link`);
+  assert.ok(index.some(item => item.id === lesson.id && item.url === basePath + route));
+  assert.match(html, /<summary>Show answer and explanation<\/summary>/);
+  assert.doesNotMatch(html.split('<article class="prose lesson-body">')[1].split('</article>')[0], /<details[^>]*\bopen/);
+  if (i < track.lessons.length - 1) assert.ok(html.includes(`href="${basePath}${trackPath}lessons/${track.lessons[i + 1].id.toLowerCase()}/"`));
+  assert.ok(html.includes(`${trackStageForCheck(lesson.stage)}`));
+}
+function trackStageForCheck(stage) { return stage === 'classroom' ? 'Classroom recap' : 'Guided extension'; }
 const practiceGuide = await readFile(path.join(dist, 'guide', 'assessment-practice', 'index.html'), 'utf8');
 for (const set of [1, 2, 3]) {
   const route = `mock-tests/set-${set}/`;

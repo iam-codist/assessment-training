@@ -2,6 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { searchQuestions } from '../site/search.mjs';
 
+test('fullstack lessons are searchable without assessment difficulty and retain their own content type', () => {
+  const lesson = { id: 'FS21', title: 'Spring Data JPA', category: 'fullstack-spring-boot', categoryLabel: 'Fullstack with Spring Boot', topicLabel: 'Spring Boot and APIs', status: 'extension', text: 'PostgreSQL repositories and ordered features' };
+  const question = { id: 'SQL01', title: 'PostgreSQL joins', category: 'sql', categoryLabel: 'SQL', topicLabel: 'Joins', status: 'ready', difficulty: 'easy', text: 'Join two tables' };
+  assert.deepEqual(searchQuestions([question, lesson], { category: 'fullstack-spring-boot', query: 'PostgreSQL', status: 'extension' }), [lesson]);
+  assert.deepEqual(searchQuestions([question, lesson], { query: 'PostgreSQL', difficulty: 'easy' }), [question]);
+});
+
 const questions = [
   { id: 'K06', title: 'Kadane concept check', topicLabel: 'Maximum subarray', categoryLabel: 'Concept checks', category: 'concept-checks', status: 'ready', text: 'Related to LC53: maintain the running sum.' },
   { id: 'LC53', title: 'Maximum Subarray', topicLabel: 'Kadane and maximum subarray', categoryLabel: 'Coding', category: 'coding', status: 'ready', text: 'Find the greatest sum of a contiguous nonempty subarray.' },
